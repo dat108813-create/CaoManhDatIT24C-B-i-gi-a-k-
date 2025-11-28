@@ -1,0 +1,862 @@
+/* --- CÀI ĐẶT CHUNG --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+.wrapper {
+    min-height: 100vh;
+}
+
+.ls-1 { letter-spacing: 1px; }
+
+/* --- MÀU SẮC --- */
+.bg-orange { background-color: #ff5a3c !important; transition: 0.3s; }
+.bg-orange:hover { background-color: #e04e33 !important; }
+.text-warning { color: #ff914d !important; }
+
+/* --- CỘT PHẢI (NỀN XANH) --- */
+.right-section {
+    background-color: #bdcbfb; /* Màu xanh nền */
+    z-index: 1;
+}
+
+/* --- LOGO & NỘI DUNG CỘT TRÁI --- */
+.logo-area {
+    padding: 30px 60px;
+}
+
+.content-box {
+    padding: 60px 0 0 120px; /* Căn lề trái nội dung */
+    max-width: 700px;
+    position: relative;
+    z-index: 2; /* Đè lên đường kẻ */
+}
+
+.description-text {
+    background: #fff; /* Nền trắng để che đường kẻ nếu cần */
+    display: inline-block;
+    max-width: 450px;
+}
+
+/* --- THANH TÌM KIẾM --- */
+.search-wrapper {
+    background: #fff;
+  width: 140%;  /* Tăng lên >100% để nó lấn sang bên phải */
+    max-width: none !important; /* Bỏ mọi giới hạn chiều rộng */
+
+    /* 2. Đưa nó nổi lên trên cùng (đè lên ảnh) */
+    position: relative;
+    z-index: 100; /* Số này phải cao hơn z-index của hình ảnh */
+    
+    /* Trang trí thêm bóng đổ cho đẹp */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.search-wrapper input:focus {
+    box-shadow: none;
+}
+
+/* --- CÁC ĐƯỜNG KẺ TRANG TRÍ (QUAN TRỌNG) --- */
+
+/* 1. Đường kẻ dọc màu xanh (chạy qua chữ Service) */
+.dashed-line-vertical {
+    position: absolute;
+    top: 0;
+    left: 28%; /* Căn vị trí ngang với chữ Service */
+    height: 100%;
+    border-left: 1px dashed #4e66c9; /* Màu xanh đậm hơn nền */
+    opacity: 0.5;
+    z-index: 0;
+}
+
+/* 2. Đường kẻ ngang màu xanh (chạy qua Text) */
+.dashed-line-horizontal {
+    position: absolute;
+    top: 50%; /* Vị trí giữa màn hình theo chiều dọc */
+    left: 0;
+    width: 60%; /* Chạy từ trái vào giữa */
+    border-top: 1px dashed #4e66c9;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+/* --- MENU --- */
+.top-nav {
+    position: relative;
+    z-index: 2;
+}
+
+.top-nav a {
+    font-size: 16px;       /* Chữ to vừa phải */
+    font-weight: 500;      /* Độ đậm */
+    padding: 10px 15px;    /* Tạo vùng bấm rộng hơn bao quanh chữ */
+    display: block;        /* Để nhận thuộc tính padding */
+}
+
+.top-nav ul {
+    gap: 40px !important;  /* Khoảng cách giữa các chữ Home - About xa hơn */
+    margin-left: 0px;
+}
+/* --- HÌNH ẢNH TRUNG TÂM --- */
+.hero-image-container {
+/* Định vị khung nằm giữa giao diện trắng/xanh */
+    position: absolute;
+    top: 50%;
+    left: 62%;
+    transform: translate(-50%, -50%);
+
+    /* KÍCH THƯỚC CỐ ĐỊNH (Bạn chỉnh to nhỏ ở đây) */
+    width: 550px;   
+    height: 750px;  /* Đây là chiều cao của khung */
+
+    /* Đổ bóng cho cái KHUNG (thay vì đổ bóng cho ảnh) */
+    box-shadow: -30px 30px 60px rgba(0,0,0,0.3); 
+    
+    /* Ẩn phần thừa nếu ảnh bị lòi ra */
+    overflow: hidden; 
+    
+    z-index: 50;
+    background-color: #fff; /* Màu nền dự phòng nếu ảnh lỗi */
+}
+
+.hero-image-container .main-img {
+    /* Bước này ép ảnh dính chặt vào 4 góc của khung */
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    /* BẮT BUỘC ảnh phải to bằng 100% cái khung ở trên */
+    width: 100% !important;
+    height: 100% !important;
+    
+    /* Cắt ảnh thông minh để lấp đầy khoảng trống */
+    object-fit: cover !important;
+    
+    /* Đảm bảo không có margin thừa */
+    margin: 0;
+    display: block;
+}
+/* --- Cài đặt chung --- */
+:root {
+    --color-text-heading: #222;
+    --color-text-body: #666;
+    --font-family: 'Poppins', sans-serif;
+    
+    /* Định nghĩa các màu gradient */
+    --grad-purple-start: #9b78ff;
+    --grad-purple-end: #8662fb;
+    --grad-blue-start: #54d8f7;
+    --grad-blue-end: #30cff3;
+    --grad-pink-start: #f6b4e3;
+    --grad-pink-end: #f39fd9;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+/* --- Section Layout --- */
+.how-it-works-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+    margin-bottom: 60px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Căn thẳng hàng trên cùng */
+    gap: 20px;
+}
+
+/* --- Step Item Styling --- */
+.step-item {
+    flex: 1; /* Chia đều không gian cho 3 bước */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 280px; /* Giới hạn chiều rộng để text không bị dàn trải quá */
+    margin: 0 auto;
+}
+
+.step-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+    margin: 25px 0 15px;
+}
+
+.step-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-body);
+    margin: 0;
+}
+
+/* --- Icon Boxes (Gradients & Colored Shadows) --- */
+.icon-box {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px; /* Bo góc mềm mại */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+    /* Tạo hiệu ứng nổi nhẹ */
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2; /* Đảm bảo icon nằm trên đường kẻ */
+}
+
+/* Gradient Purple */
+.gradient-purple {
+    background: linear-gradient(135deg, var(--grad-purple-start), var(--grad-purple-end));
+    box-shadow: 0 15px 30px -10px rgba(134, 98, 251, 0.4);
+}
+
+/* Gradient Blue */
+.gradient-blue {
+    background: linear-gradient(135deg, var(--grad-blue-start), var(--grad-blue-end));
+    box-shadow: 0 15px 30px -10px rgba(48, 207, 243, 0.4);
+}
+
+/* Gradient Pink */
+.gradient-pink {
+    background: linear-gradient(135deg, var(--grad-pink-start), var(--grad-pink-end));
+    box-shadow: 0 15px 30px -10px rgba(243, 159, 217, 0.4);
+}
+
+
+/* --- Connectors (Đường nối nét đứt) --- */
+.step-connector {
+    flex-grow: 1; /* Chiếm phần không gian còn thừa giữa các bước */
+    height: 2px;
+    position: relative;
+    /* Căn chỉnh đường kẻ nằm giữa chiều cao của icon box (90px / 2 = 45px) */
+    top: 45px; 
+    margin: 0 15px;
+    z-index: 1; /* Nằm dưới icon box */
+    opacity: 0.6;
+    
+    /* Kỹ thuật tạo nét đứt bằng background-image */
+    background-image: linear-gradient(to right, currentColor 40%, transparent 40%);
+    background-position: bottom;
+    background-size: 12px 2px; /* Kích thước của 1 đoạn gạch và khoảng trống */
+    background-repeat: repeat-x;
+}
+
+/* Tạo 2 chấm tròn ở đầu và cuối đường kẻ */
+.step-connector::before,
+.step-connector::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.step-connector::before { left: -4px; }
+.step-connector::after { right: -4px; }
+
+/* Màu sắc cụ thể cho từng đoạn nối */
+
+/* Đoạn 1: Tím sang Xanh */
+.step-connector.purple-to-blue {
+    color: var(--grad-purple-end); /* Màu cho nét đứt */
+}
+.step-connector.purple-to-blue::before { background-color: var(--grad-purple-end); }
+.step-connector.purple-to-blue::after { background-color: var(--grad-blue-start); }
+
+/* Đoạn 2: Xanh sang Hồng */
+.step-connector.blue-to-pink {
+    color: var(--grad-blue-start); /* Màu cho nét đứt */
+}
+.step-connector.blue-to-pink::before { background-color: var(--grad-blue-start); }
+.step-connector.blue-to-pink::after { background-color: var(--grad-pink-start); }
+
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    /* Ẩn các đường nối ngang trên mobile */
+    .step-connector {
+        display: none;
+    }
+    
+    /* (Tùy chọn) Thêm đường nối dọc nếu muốn */
+    /*
+    .step-item:not(:last-child)::after {
+        content: '';
+        display: block;
+        height: 40px;
+        width: 2px;
+        background: #ddd;
+        margin: 20px auto 0;
+    }
+    */
+}
+/* --- Cài đặt chung --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+}
+
+.deals-section {
+    padding: 80px 0;
+}
+
+/* --- Header & Typography --- */
+.section-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #000;
+}
+
+.section-desc {
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* --- Nút bấm (Button) --- */
+.btn-custom {
+    background-color: #ff5a3c; /* Màu cam giống hình */
+    color: #fff;
+    padding: 15px 30px;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(255, 90, 60, 0.3); /* Hiệu ứng bóng đổ màu cam */
+}
+
+.btn-custom:hover {
+    background-color: #e04e33;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* --- Navigation Tabs (Menu chọn loại nhà) --- */
+.property-tabs li {
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+    padding-bottom: 10px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.property-tabs li:hover {
+    color: #ff5a3c;
+}
+
+/* Tab đang được chọn (Active) */
+.property-tabs li.active {
+    color: #ff5a3c;
+    font-weight: 600;
+}
+
+/* Đường gạch chân màu cam cho tab Active */
+.property-tabs li.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%; /* Độ dài đường gạch chân */
+    height: 2px;
+    background-color: #ff5a3c;
+}
+
+/* --- Property Cards (Hình ảnh) --- */
+.property-card {
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card-image-wrapper {
+    position: relative; /* Để đặt các badge đè lên ảnh */
+    height: 300px; /* Chiều cao cố định cho ảnh đều nhau */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Giúp ảnh không bị méo */
+    transition: transform 0.5s ease;
+}
+
+.property-card:hover .card-image-wrapper img {
+    transform: scale(1.05); /* Hiệu ứng zoom nhẹ khi di chuột */
+}
+
+/* --- Badges (Nhãn Featured, 3D) --- */
+.badges {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+.badge-custom {
+    background-color: rgba(30, 30, 30, 0.6); /* Màu đen trong suốt */
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    backdrop-filter: blur(4px); /* Hiệu ứng mờ nền phía sau badge */
+}
+
+/* Đổi màu badge nếu là "Featured" (tùy chọn) */
+.badge-custom:first-child {
+    background-color: rgba(60, 60, 60, 0.7);
+}
+/* --- Cài đặt chung --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    color: #222;
+}
+
+.section-container {
+    padding: 80px 0;
+}
+
+/* Tiêu đề chính */
+.main-title {
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+/* --- Khung màu xanh nhạt (The Card) --- */
+.listing-card {
+    background-color: #f0fdff; /* Màu xanh mint nhạt giống hình */
+    border-radius: 0;         /* Hình mẫu không bo góc hoặc bo rất ít */
+    padding: 60px 40px;
+    /* Nếu muốn bo góc nhẹ thì thêm: border-radius: 20px; */
+}
+
+/* --- Phần Hình Ảnh Chồng Nhau (Quan trọng) --- */
+/* --- CODE MỚI SỬA LỖI VỊ TRÍ ẢNH --- */
+
+/* 1. Tạo một cái khung vô hình để định vị */
+.overlap-container {
+    position: relative;
+    width: 100%;
+    /* Chiều cao này quyết định tổng thể khu vực ảnh cao bao nhiêu */
+    height: 500px; 
+    /* Mẹo: Nếu muốn ảnh nhỏ lòi xuống dưới nhiều hơn thì tăng chiều cao này lên */
+}
+
+/* 2. Ảnh to phía sau */
+.img-back {
+    position: absolute;
+    top: 0;
+    right: 0; /* Dính sát lề phải */
+    width: 85%; /* Chiếm 85% chiều rộng khung, chừa 15% bên trái trống */
+    height: 90%; /* Chiều cao */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* 3. Ảnh nhỏ phía trước (Cái này quan trọng nhất) */
+.img-front {
+   position: absolute;
+    bottom: 0; /* Đặt sát đáy khung */
+    left: 0;
+    
+    width: 40%; 
+    height: 150px; /* Chiều cao ảnh nhỏ */
+    object-fit: cover;
+    
+
+    
+    /* QUAN TRỌNG: Đây là cái viền trắng sát hình */
+    border: 10px solid #fff; /* Bạn có thể giảm xuống 5px nếu muốn viền mỏng hơn */
+    
+    /* Chỉnh lại bóng đổ cho gọn, không bị loe ra quá nhiều */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+/* --- Responsive cho điện thoại --- */
+@media (max-width: 991px) {
+    .overlap-container { height: 400px; }
+    .img-back { width: 100%; height: 80%; }
+    .img-front { width: 60%; height: 50%; bottom: -20px; border-width: 5px;}
+}
+
+/* --- Phần nội dung Text --- */
+.listing-heading {
+    font-weight: 600;
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: #000;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 90%;
+}
+
+/* Grid thông số */
+.specs-grid span.fw-bold {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.specs-grid span.text-muted {
+    font-size: 14px;
+    color: #777 !important;
+}
+
+/* --- Nút bấm màu đỏ cam --- */
+.btn-book {
+    background-color: #ff5a3c;
+    border: none;
+    padding: 18px 30px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(255, 90, 60, 0.25);
+    transition: 0.3s;
+    width: 100%; /* Trên mobile thì full width */
+    max-width: 400px; /* Trên máy tính thì giới hạn lại */
+}
+
+.btn-book:hover {
+    background-color: #e04e33;
+    transform: translateY(-2px);
+}
+
+/* --- Responsive cho Mobile --- */
+@media (max-width: 991px) {
+    .listing-card {
+        padding: 30px 20px;
+    }
+    
+    .images-wrapper {
+        margin-bottom: 40px;
+        padding-left: 0;
+    }
+    
+    .big-img {
+        width: 100%;
+        margin-left: 0;
+        height: 300px;
+    }
+    
+    .small-img {
+        width: 60%;
+        height: 180px;
+        bottom: -20px; /* Cho lòi ra ngoài xíu */
+    }
+    
+    .listing-heading {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 991px) {
+    .dashed-line-horizontal, .dashed-line-vertical { display: none; }
+    
+    .hero-image-container {
+        position: relative;
+        top: auto; left: auto;
+        transform: none;
+        width: 100%;
+        margin-top: 30px;
+    }
+    
+    .content-box { padding: 30px; }
+    
+    .right-section { height: auto; padding-bottom: 50px; }
+    
+    .social-icons { display: none !important; }
+}
+/* --- CẤU HÌNH CHUNG --- */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+body { background-color: #fff; color: #333; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* --- HEADER --- */
+.section-header {
+    border-top: 2px solid #299bf9;
+    padding-top: 40px;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    font-weight: 600;
+    max-width: 500px;
+    line-height: 1.3;
+}
+
+/* --- GRID LAYOUT --- */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+/* --- REVIEW CARD --- */
+.review-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+}
+
+.stars { color: #febb02; margin-bottom: 20px; font-size: 14px; }
+
+.comment {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 30px;
+    flex-grow: 1; 
+}
+
+/* --- USER PROFILE --- */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.user-info h4 { font-size: 16px; font-weight: 700; color: #222; margin-bottom: 2px; }
+.user-info span { font-size: 13px; color: #888; }
+
+/* --- FOOTER / PARTNERS --- */
+.bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-top: 1px solid #eee;
+    padding-top: 60px;
+}
+
+.partners {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.partners span {
+    font-size: 20px;
+    color: #888;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.7;
+}
+
+.partners i { font-size: 24px; }
+
+.contact-text {
+    max-width: 300px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.contact-text a { color: #299bf9; text-decoration: none; }
+
+/* --- TRẠNG THÁI LOADING --- */
+.loading { text-align: center; color: #299bf9; font-size: 18px; width: 100%; }
+.error-msg { text-align: center; color: red; width: 100%; }
+
+
+
+
+/* ---------- NEWSLETTER ---------- */
+body {
+  background: #f7f7f7;
+  font-family: Inter, sans-serif;
+  color: #222;
+}
+
+.newsletter-section {
+  background: #ffffff;
+  padding: 80px 0;
+}
+
+.newsletter-section h2 {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.newsletter-section .lead {
+  color: #6c6c6c;
+  margin-bottom: 35px;
+}
+
+.newsletter-box {
+  width: 720px;
+  max-width: 90%;
+  margin: auto;
+  background: #fff;
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 40px 60px rgba(18, 18, 18, 0.05);
+}
+
+.newsletter-box .form-control {
+  height: 64px;
+  padding-left: 22px;
+  border: none;
+  font-weight: 600;
+  background: transparent;
+}
+
+.btn-send {
+  height: 64px;
+  background: #f25742;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0 8px 30px rgba(242, 87, 66, 0.18);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  background: #fff;
+  padding: 45px 0 30px;
+}
+
+.footer-sep {
+  height: 1px;
+  background: #e9e9e9;
+  margin-bottom: 30px;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #6b6b6b;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.footer-bottom p {
+  font-size: 11px;
+  color: #999;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+  .newsletter-box .form-control { height: 56px; }
+  .btn-send { height: 56px; }
+  .brand-name { text-align: center; margin-bottom: 10px; }
+}
+
+/* Kiểu cho logo đối tác */
+.partners-logo div:nth-child(3), /* Microsoft */
+.partners-logo div:nth-child(5) { /* airbnb */
+    font-size: 1.2rem;
+    opacity: 0.6; /* Làm mờ nhẹ như trong mẫu */
+}
+
+/* HOW IT WORKS */
+.icon-box {
+    font-size: 40px;
+}
+
+/* PROPERTY */
+.property-card img {
+    height: 230px;
+    object-fit: cover;
+}
+
+/* FEATURED */
+.featured-box {
+    background: #eaf7ff;
+}
+
+/* TESTIMONIAL */
+.testi-card {
+    background: #ffffff;
+    border: 1px solid #eee;
+}
+
+/* NEWSLETTER */
+.newsletter-box input {
+    max-width: 400px;
+}
